@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext';
+import reneLogo from '../assets/rene-logo.svg';
 import '../styles/Auth.css';
 
 export default function LoginScreen() {
@@ -38,7 +39,10 @@ export default function LoginScreen() {
   return (
     <div className="auth-screen">
       <div className="auth-content">
-        <div className="auth-logo">I Am</div>
+        <div className="auth-logo">
+          <img src={reneLogo} alt="" className="auth-logo-icon" />
+          <span className="auth-logo-text">I am</span>
+        </div>
         <h1>Welcome back</h1>
 
         <button className="btn btn-social" onClick={() => handleSocialLogin('google')}>

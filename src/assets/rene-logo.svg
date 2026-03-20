@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- René mascot - the I am brand icon -->
+  <g>
+    <!-- Main head shape - dark blob -->
+    <path d="M60 10C30 10 12 35 12 60C12 85 30 108 55 108C65 108 72 105 78 98C90 85 95 78 100 65C108 45 95 10 60 10Z" fill="#1A1A16"/>
+    <!-- Inner circle outline (the thinking circle) -->
+    <ellipse cx="52" cy="58" rx="32" ry="34" stroke="#FAF8F4" stroke-width="2" fill="none"/>
+    <!-- Eye white -->
+    <ellipse cx="62" cy="60" rx="14" ry="10" fill="#FAF8F4"/>
+    <!-- Pupil -->
+    <ellipse cx="65" cy="60" rx="6" ry="6" fill="#1A1A16"/>
+  </g>
+</svg>

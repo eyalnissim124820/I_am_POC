@@ -3,6 +3,7 @@
   padding: 40px 24px;
   display: flex;
   flex-direction: column;
+  background: var(--parchment);
 }
 
 .ai-connection-content {
@@ -13,12 +14,14 @@
 }
 
 .ai-connection-content h1 {
-  font-size: 28px;
+  font-family: var(--font-heading);
+  font-size: 22px;
 }
 
 .ai-subtitle {
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.65;
+  color: var(--dark-warm-grey);
   margin-bottom: 8px;
 }
 
@@ -33,7 +36,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  opacity: 0.4;
+  opacity: 0.35;
   transition: opacity 0.3s;
 }
 .step.active {
@@ -44,33 +47,34 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--border);
-  color: var(--text-secondary);
+  background: var(--sand);
+  color: var(--warm-grey);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
   flex-shrink: 0;
 }
 .step.active .step-number {
-  background: var(--primary);
-  color: white;
+  background: var(--near-black);
+  color: var(--white);
 }
 
 .step-label {
   font-size: 14px;
-  color: var(--text-secondary);
+  color: var(--warm-grey);
 }
 .step.active .step-label {
-  color: var(--text);
+  color: var(--near-black);
 }
 
 .copy-btn {
   transition: all 0.2s;
 }
 .copy-btn.copied {
-  background: var(--success);
+  background: var(--success-primary);
 }
 
 .response-section {
@@ -78,35 +82,42 @@
 }
 .response-section label {
   display: block;
-  font-size: 14px;
+  font-family: var(--font-body);
   font-weight: 500;
-  color: var(--text-secondary);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warm-grey);
   margin-bottom: 8px;
 }
 
 .response-textarea {
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--sand);
   border-radius: var(--radius-sm);
+  font-family: var(--font-body);
   font-size: 15px;
-  font-family: var(--font);
-  color: var(--text);
+  color: var(--near-black);
   resize: vertical;
   min-height: 160px;
+  background: var(--white);
   transition: border-color 0.2s;
+}
+.response-textarea::placeholder {
+  color: #B6ADA6;
 }
 .response-textarea:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-light);
+  border-color: var(--main-primary);
+  box-shadow: 0 0 0 3px rgba(120, 64, 200, 0.1);
 }
 .response-textarea:disabled {
-  background: var(--bg-secondary);
+  background: var(--vellum);
 }
 
 .ai-error {
-  color: var(--danger) !important;
+  color: var(--error-primary) !important;
   font-size: 14px;
 }
 
@@ -115,6 +126,8 @@
   padding: 24px 0;
 }
 .analyzing-state p {
-  color: var(--text) !important;
-  font-weight: 500;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--near-black) !important;
 }

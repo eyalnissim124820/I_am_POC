@@ -72,22 +72,32 @@ export interface SessionResult {
 }
 
 export const COGNITIVE_ABILITIES = [
-  'Writing & Spelling',
-  'Decision-Making',
-  'Memory & Learning',
-  'Critical Thinking',
-  'Problem Solving',
-  'Self-Expression & Communication',
+  'Writing & Expression',
+  'Memory & Recall',
+  'Math & Analytical Thinking',
+  'Decision Making',
+  'Social Connection',
+  'Self-Expression',
 ] as const;
 
 export const DEFAULT_COGNITIVE_PROFILE: CognitiveAbility[] = [
-  { name: 'Writing & Spelling', score: 50, level: 'Moderate', insight: '' },
-  { name: 'Decision-Making', score: 50, level: 'Moderate', insight: '' },
-  { name: 'Memory & Learning', score: 50, level: 'Moderate', insight: '' },
-  { name: 'Critical Thinking', score: 50, level: 'Moderate', insight: '' },
-  { name: 'Problem Solving', score: 50, level: 'Moderate', insight: '' },
-  { name: 'Self-Expression & Communication', score: 50, level: 'Moderate', insight: '' },
+  { name: 'Writing & Expression', score: 50, level: 'Moderate', insight: '' },
+  { name: 'Memory & Recall', score: 50, level: 'Moderate', insight: '' },
+  { name: 'Math & Analytical Thinking', score: 50, level: 'Moderate', insight: '' },
+  { name: 'Decision Making', score: 50, level: 'Moderate', insight: '' },
+  { name: 'Social Connection', score: 50, level: 'Moderate', insight: '' },
+  { name: 'Self-Expression', score: 50, level: 'Moderate', insight: '' },
 ];
+
+// Color mapping for each cognitive area (tint, light, primary)
+export const ABILITY_COLORS: Record<string, { tint: string; light: string; primary: string }> = {
+  'Writing & Expression': { tint: '#FDE8DC', light: '#F0A882', primary: '#C85A30' },
+  'Memory & Recall': { tint: '#DDE2F5', light: '#8BA0E8', primary: '#3A50C8' },
+  'Math & Analytical Thinking': { tint: '#F5EACC', light: '#E8C878', primary: '#C89820' },
+  'Decision Making': { tint: '#D5EDD8', light: '#80C898', primary: '#2A8A48' },
+  'Social Connection': { tint: '#F5DCE8', light: '#E888A8', primary: '#C83A70' },
+  'Self-Expression': { tint: '#D6EEF5', light: '#5BB8D4', primary: '#1A7A9A' },
+};
 
 export const LEVEL_NAMES: Record<number, string> = {
   1: 'Beginner',

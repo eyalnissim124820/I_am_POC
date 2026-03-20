@@ -321,9 +321,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const getRecommendedAbility = (): string => {
-    if (!user) return 'Writing & Spelling';
+    if (!user) return 'Writing & Expression';
     const sorted = [...user.cognitiveProfile].sort((a, b) => a.score - b.score);
-    return sorted[0]?.name || 'Writing & Spelling';
+    return sorted[0]?.name || 'Writing & Expression';
   };
 
   const getLevelName = (level: number): string => {

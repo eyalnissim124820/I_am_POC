@@ -3,6 +3,7 @@
   display: flex;
   flex-direction: column;
   padding-bottom: 80px;
+  background: var(--parchment);
 }
 
 .progress-content {
@@ -11,6 +12,8 @@
 }
 
 .progress-content h1 {
+  font-family: var(--font-heading);
+  font-size: 22px;
   margin-bottom: 24px;
 }
 
@@ -22,66 +25,70 @@
 }
 
 .progress-stat-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
+  background: var(--white);
+  border: 1px solid var(--sand);
   border-radius: var(--radius);
   padding: 16px;
   text-align: center;
 }
 .stat-number {
   display: block;
+  font-family: var(--font-heading);
   font-size: 28px;
-  font-weight: 700;
-  color: var(--text);
+  color: var(--near-black);
   margin-bottom: 4px;
 }
 .stat-label {
-  font-size: 13px;
-  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  color: var(--warm-grey);
 }
 
 .progress-level-section {
   margin-bottom: 28px;
 }
 .progress-level-section h3 {
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-secondary);
+  color: var(--warm-grey);
   margin-bottom: 12px;
 }
 
 .level-progress-bar {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
+  background: var(--white);
+  border: 1px solid var(--sand);
   border-radius: var(--radius);
   padding: 16px;
 }
 .level-bar-bg {
   width: 100%;
-  height: 10px;
-  background: var(--border);
-  border-radius: 5px;
+  height: 8px;
+  background: var(--vellum);
+  border-radius: 4px;
   overflow: hidden;
   margin-bottom: 8px;
 }
 .level-bar-fill {
   height: 100%;
-  background: var(--primary);
-  border-radius: 5px;
+  background: var(--main-primary);
+  border-radius: 4px;
   transition: width 0.5s ease;
 }
 .level-labels {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
-  color: var(--text-secondary);
+  color: var(--dark-warm-grey);
 }
 .next-level-text {
   font-size: 14px;
-  color: var(--text-muted) !important;
+  color: var(--warm-grey) !important;
   margin-top: 8px;
 }
 
@@ -89,16 +96,18 @@
   margin-bottom: 24px;
 }
 .progress-abilities-section h3 {
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-secondary);
+  color: var(--warm-grey);
   margin-bottom: 12px;
 }
 
 .progress-ability-row {
   padding: 12px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--vellum);
 }
 .progress-ability-row:last-child {
   border-bottom: none;
@@ -110,14 +119,14 @@
   margin-bottom: 8px;
 }
 .ability-row-name {
+  font-family: var(--font-heading);
   font-size: 15px;
-  font-weight: 500;
-  color: var(--text);
+  color: var(--near-black);
 }
 .ability-row-bar {
   width: 100%;
   height: 6px;
-  background: var(--border);
+  background: var(--vellum);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -125,13 +134,4 @@
   height: 100%;
   border-radius: 3px;
   transition: width 0.5s ease;
-}
-.ability-row-fill[data-level="at-risk"] {
-  background: var(--at-risk);
-}
-.ability-row-fill[data-level="moderate"] {
-  background: var(--moderate);
-}
-.ability-row-fill[data-level="stable"] {
-  background: var(--stable);
 }

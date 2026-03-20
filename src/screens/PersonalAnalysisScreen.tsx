@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext';
 import type { CognitiveAbility } from '../types';
+import { ABILITY_COLORS } from '../types';
 import '../styles/PersonalAnalysis.css';
 
 export default function PersonalAnalysisScreen() {
@@ -29,6 +30,10 @@ export default function PersonalAnalysisScreen() {
     atRiskCount > 0
       ? `You're outsourcing ${atRiskCount} out of 6 cognitive abilities at a significant level. Let's get to work.`
       : "You're in good shape. Training keeps it that way.";
+
+  const getAbilityColor = (name: string) => {
+    return ABILITY_COLORS[name] || { tint: '#F5F3EE', light: '#9A9590', primary: '#534D44' };
+  };
 
   if (showTransition) {
     return (
@@ -77,31 +82,34 @@ export default function PersonalAnalysisScreen() {
         )}
 
         <div className="abilities-list">
-          {sortedAbilities.map((ability, index) => (
-            <div
-              key={ability.name}
-              className={`ability-card ${index === 0 && !isGeneric ? 'most-at-risk' : ''}`}
-              onClick={() => setSelectedAbility(ability)}
-            >
-              {index === 0 && !isGeneric && <span className="risk-badge">Most at risk</span>}
-              <div className="ability-header">
-                <h3>{ability.name}</h3>
-                <span className={`level-badge ${ability.level.toLowerCase().replace(' ', '-')}`}>
-                  {ability.level}
-                </span>
+          {sortedAbilities.map((ability, index) => {
+            const colors = getAbilityColor(ability.name);
+            return (
+              <div
+                key={ability.name}
+                className={`ability-card ${index === 0 && !isGeneric ? 'most-at-risk' : ''}`}
+                onClick={() => setSelectedAbility(ability)}
+                style={index === 0 && !isGeneric ? { borderColor: colors.primary, background: colors.tint } : {}}
+              >
+                {index === 0 && !isGeneric && <span className="risk-badge" style={{ background: colors.primary }}>Most at risk</span>}
+                <div className="ability-header">
+                  <h3>{ability.name}</h3>
+                  <span className={`level-badge ${ability.level.toLowerCase().replace(' ', '-')}`}>
+                    {ability.level}
+                  </span>
+                </div>
+                <div className="score-bar">
+                  <div
+                    className="score-fill"
+                    style={{ width: `${ability.score}%`, background: colors.primary }}
+                  />
+                </div>
+                {!isGeneric && ability.insight && (
+                  <p className="ability-insight">{ability.insight}</p>
+                )}
               </div>
-              <div className="score-bar">
-                <div
-                  className="score-fill"
-                  style={{ width: `${ability.score}%` }}
-                  data-level={ability.level.toLowerCase().replace(' ', '-')}
-                />
-              </div>
-              {!isGeneric && ability.insight && (
-                <p className="ability-insight">{ability.insight}</p>
-              )}
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <p className="analysis-summary">{isGeneric ? '' : summaryLine}</p>
@@ -118,7 +126,7 @@ export default function PersonalAnalysisScreen() {
           className="btn btn-primary btn-large"
           onClick={() =>
             navigate('/games', {
-              state: { ability: mostAtRisk?.name || 'Self-Expression & Communication' },
+              state: { ability: mostAtRisk?.name || 'Self-Expression' },
             })
           }
         >
@@ -131,17 +139,17 @@ export default function PersonalAnalysisScreen() {
 
 function getAbilityExplanation(name: string): string {
   const explanations: Record<string, string> = {
-    'Writing & Spelling':
-      'Writing and spelling are foundational cognitive skills that connect thought to expression. When AI handles your writing, the neural pathways responsible for vocabulary recall, grammar intuition, and creative composition gradually weaken from disuse.',
-    'Decision-Making':
-      'Decision-making involves weighing options, considering consequences, and committing to a course of action. Outsourcing decisions to AI reduces your practice in evaluating trade-offs and trusting your own judgment.',
-    'Memory & Learning':
-      'Memory and learning involve encoding, storing, and retrieving information. When AI becomes your external memory, your brain has fewer opportunities to strengthen recall pathways and build lasting knowledge structures.',
-    'Critical Thinking':
-      "Critical thinking is the ability to analyze information objectively and form reasoned judgments. Accepting AI outputs without scrutiny weakens your capacity to evaluate sources, detect bias, and reason independently.",
-    'Problem Solving':
-      'Problem solving requires breaking complex challenges into manageable parts and working through them systematically. When AI solves problems for you, the mental muscles for creative and analytical problem decomposition atrophy.',
-    'Self-Expression & Communication':
+    'Writing & Expression':
+      'Writing and expression are foundational cognitive skills that connect thought to language. When AI handles your writing, the neural pathways responsible for vocabulary recall, grammar intuition, and creative composition gradually weaken from disuse.',
+    'Memory & Recall':
+      'Memory and recall involve encoding, storing, and retrieving information. When AI becomes your external memory, your brain has fewer opportunities to strengthen recall pathways and build lasting knowledge structures.',
+    'Math & Analytical Thinking':
+      'Analytical thinking requires breaking down complex data, spotting patterns, and drawing logical conclusions. Outsourcing this to AI reduces your ability to reason through quantitative problems independently.',
+    'Decision Making':
+      'Decision making involves weighing options, considering consequences, and committing to a course of action. Outsourcing decisions to AI reduces your practice in evaluating trade-offs and trusting your own judgment.',
+    'Social Connection':
+      'Social connection depends on authentic communication — reading people, choosing words with empathy, navigating nuance. When AI drafts your messages, the human texture of your relationships can erode.',
+    'Self-Expression':
       'Self-expression is your unique voice — the way you communicate ideas, emotions, and perspectives. Over-reliance on AI-generated text can homogenize your communication style and diminish your authentic voice.',
   };
   return explanations[name] || '';

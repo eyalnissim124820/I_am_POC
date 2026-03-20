@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext';
+import reneLogo from '../assets/rene-logo.svg';
 import '../styles/Splash.css';
 
 export default function SplashScreen() {
@@ -32,8 +33,9 @@ export default function SplashScreen() {
   return (
     <div className="splash-screen">
       <div className="splash-logo-container">
-        <div className="splash-logo">I Am</div>
         <div className="splash-pulse"></div>
+        <img src={reneLogo} alt="" className="splash-icon" />
+        <span className="splash-wordmark">I am</span>
       </div>
     </div>
   );

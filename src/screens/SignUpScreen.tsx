@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext';
+import reneLogo from '../assets/rene-logo.svg';
 import '../styles/Auth.css';
 
 export default function SignUpScreen() {
@@ -39,7 +40,7 @@ export default function SignUpScreen() {
       setVerificationSent(true);
     } else if (result.error === 'exists') {
       setErrors({
-        email: 'An account with this email already exists. Log in instead?',
+        email: 'An account with this email already exists.',
       });
     }
   };
@@ -68,7 +69,10 @@ export default function SignUpScreen() {
     return (
       <div className="auth-screen">
         <div className="auth-content">
-          <div className="auth-logo">I Am</div>
+          <div className="auth-logo">
+            <img src={reneLogo} alt="" className="auth-logo-icon" />
+            <span className="auth-logo-text">I am</span>
+          </div>
           <h1>Check your inbox</h1>
           <p className="auth-subtitle">
             We sent a link to <strong>{sentEmail}</strong>. Tap it and you're in.
@@ -93,7 +97,10 @@ export default function SignUpScreen() {
   return (
     <div className="auth-screen">
       <div className="auth-content">
-        <div className="auth-logo">I Am</div>
+        <div className="auth-logo">
+          <img src={reneLogo} alt="" className="auth-logo-icon" />
+          <span className="auth-logo-text">I am</span>
+        </div>
         <h1>Create your account</h1>
 
         <button className="btn btn-social" onClick={() => handleSocialSignUp('google')}>
@@ -120,7 +127,7 @@ export default function SignUpScreen() {
           {errors.email && (
             <span className="input-error">
               {errors.email}{' '}
-              {errors.email.includes('Log in') && (
+              {errors.email.includes('already exists') && (
                 <button
                   className="btn-inline-link"
                   onClick={() => navigate('/login', { state: { email } })}

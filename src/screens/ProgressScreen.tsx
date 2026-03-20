@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext';
+import { ABILITY_COLORS } from '../types';
 import BottomNav from '../components/BottomNav';
 import '../styles/Progress.css';
 
@@ -32,9 +33,7 @@ export default function ProgressScreen() {
             <span className="stat-label">Points</span>
           </div>
           <div className="progress-stat-card">
-            <span className="stat-number">
-              {user.streakCount >= 3 && '🔥'}{user.streakCount}
-            </span>
+            <span className="stat-number">{user.streakCount}</span>
             <span className="stat-label">Day streak</span>
           </div>
           <div className="progress-stat-card">
@@ -63,25 +62,27 @@ export default function ProgressScreen() {
           <h3>Cognitive abilities</h3>
           {[...user.cognitiveProfile]
             .sort((a, b) => a.score - b.score)
-            .map((ability) => (
-              <div key={ability.name} className="progress-ability-row">
-                <div className="ability-row-header">
-                  <span className="ability-row-name">{ability.name}</span>
-                  <span
-                    className={`level-badge ${ability.level.toLowerCase().replace(' ', '-')}`}
-                  >
-                    {ability.level}
-                  </span>
+            .map((ability) => {
+              const colors = ABILITY_COLORS[ability.name] || { primary: '#534D44' };
+              return (
+                <div key={ability.name} className="progress-ability-row">
+                  <div className="ability-row-header">
+                    <span className="ability-row-name">{ability.name}</span>
+                    <span
+                      className={`level-badge ${ability.level.toLowerCase().replace(' ', '-')}`}
+                    >
+                      {ability.level}
+                    </span>
+                  </div>
+                  <div className="ability-row-bar">
+                    <div
+                      className="ability-row-fill"
+                      style={{ width: `${ability.score}%`, background: colors.primary }}
+                    />
+                  </div>
                 </div>
-                <div className="ability-row-bar">
-                  <div
-                    className="ability-row-fill"
-                    style={{ width: `${ability.score}%` }}
-                    data-level={ability.level.toLowerCase().replace(' ', '-')}
-                  />
-                </div>
-              </div>
-            ))}
+              );
+            })}
         </div>
       </div>
       <BottomNav active="progress" />

@@ -6,8 +6,8 @@
   width: 100%;
   max-width: 480px;
   display: flex;
-  background: white;
-  border-top: 1px solid var(--border);
+  background: var(--parchment);
+  border-top: 1px solid var(--sand);
   padding: 8px 0;
   padding-bottom: max(8px, env(safe-area-inset-bottom));
   z-index: 50;
@@ -23,18 +23,23 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--text-muted);
+  color: var(--warm-grey);
   transition: color 0.2s;
-  font-family: var(--font);
+  font-family: var(--font-body);
 }
 .nav-tab:hover {
-  color: var(--text-secondary);
+  color: var(--dark-warm-grey);
 }
 .nav-tab.active {
-  color: var(--primary);
+  color: var(--near-black);
 }
 .nav-tab span {
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.0;
+}
+.nav-tab.active span {
   font-weight: 500;
 }
 .nav-tab svg {

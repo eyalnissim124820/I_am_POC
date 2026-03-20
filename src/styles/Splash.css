@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: center;
   min-height: 100dvh;
-  background: var(--primary);
+  background: var(--near-black);
 }
 
 .splash-logo-container {
@@ -11,15 +11,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.splash-logo {
+.splash-icon {
+  width: 80px;
+  height: 80px;
+}
+
+.splash-wordmark {
+  font-family: var(--font-heading);
+  font-weight: 400;
   font-size: 48px;
-  font-weight: 800;
-  color: white;
-  letter-spacing: -1px;
-  z-index: 1;
-  animation: fadeIn 0.5s ease;
+  color: var(--parchment);
+  letter-spacing: -0.01em;
+  animation: fadeIn 0.6s ease;
 }
 
 .splash-pulse {
@@ -27,16 +34,11 @@
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(250, 248, 244, 0.08);
   animation: pulse 1.5s ease-in-out infinite;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes pulse {
   0%, 100% { transform: scale(1); opacity: 0.3; }
-  50% { transform: scale(1.5); opacity: 0; }
+  50% { transform: scale(1.6); opacity: 0; }
 }

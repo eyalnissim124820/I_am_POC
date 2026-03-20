@@ -1,33 +1,83 @@
+/* ============================================
+   I am — Design System Tokens
+   ============================================ */
+
 :root {
-  --primary: #6C3AED;
-  --primary-hover: #5B21B6;
-  --primary-light: rgba(108, 58, 237, 0.1);
-  --secondary: #64748B;
-  --secondary-hover: #475569;
-  --text: #1E293B;
-  --text-secondary: #64748B;
-  --text-muted: #94A3B8;
-  --bg: #FFFFFF;
-  --bg-secondary: #F8FAFC;
-  --bg-card: #FFFFFF;
-  --border: #E2E8F0;
-  --success: #10B981;
-  --success-bg: rgba(16, 185, 129, 0.1);
-  --warning: #F59E0B;
-  --warning-bg: rgba(245, 158, 11, 0.1);
-  --danger: #EF4444;
-  --danger-bg: rgba(239, 68, 68, 0.1);
-  --at-risk: #EF4444;
-  --moderate: #F59E0B;
-  --stable: #10B981;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  /* Canvas / Foundation */
+  --white: #FFFFFF;
+  --parchment: #FAF8F4;
+  --vellum: #F5F3EE;
+  --sand: #E0DDD6;
+  --warm-grey: #9A9590;
+  --dark-warm-grey: #534D44;
+  --near-black: #1A1A16;
+
+  /* Main Brand Color */
+  --main-tint: #E2D5F5;
+  --main-light: #B090E0;
+  --main-primary: #7840C8;
+
+  /* Cognitive Areas */
+  --writing-tint: #FDE8DC;
+  --writing-light: #F0A882;
+  --writing-primary: #C85A30;
+
+  --memory-tint: #DDE2F5;
+  --memory-light: #8BA0E8;
+  --memory-primary: #3A50C8;
+
+  --math-tint: #F5EACC;
+  --math-light: #E8C878;
+  --math-primary: #C89820;
+
+  --decision-tint: #D5EDD8;
+  --decision-light: #80C898;
+  --decision-primary: #2A8A48;
+
+  --social-tint: #F5DCE8;
+  --social-light: #E888A8;
+  --social-primary: #C83A70;
+
+  --expression-tint: #D6EEF5;
+  --expression-light: #5BB8D4;
+  --expression-primary: #1A7A9A;
+
+  /* Semantic States */
+  --success-tint: #EDF8EF;
+  --success-light: #9EC8A8;
+  --success-primary: #2A6A38;
+
+  --warning-tint: #FDF4E0;
+  --warning-light: #E8C878;
+  --warning-primary: #B84C0A;
+
+  --error-tint: #FDF0F0;
+  --error-light: #E8A8A8;
+  --error-primary: #B83030;
+
+  --info-tint: #EEF3FD;
+  --info-light: #A8C0E8;
+  --info-primary: #2850A8;
+
+  /* Typography */
+  --font-heading: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
   --radius: 12px;
   --radius-sm: 8px;
   --radius-lg: 16px;
-  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-xl: 24px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(26, 26, 22, 0.06);
+  --shadow: 0 4px 12px rgba(26, 26, 22, 0.08);
+  --shadow-lg: 0 8px 24px rgba(26, 26, 22, 0.1);
 }
+
+/* ============================================
+   Reset & Base
+   ============================================ */
 
 * {
   margin: 0;
@@ -36,11 +86,14 @@
 }
 
 body {
-  font-family: var(--font);
-  color: var(--text);
-  background: var(--bg);
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--near-black);
+  background: var(--parchment);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 #root {
@@ -49,8 +102,7 @@ body {
   margin: 0 auto;
   min-height: 100dvh;
   position: relative;
-  background: var(--bg);
-  box-shadow: var(--shadow-lg);
+  background: var(--parchment);
 }
 
 .app-container {
@@ -59,33 +111,113 @@ body {
   flex-direction: column;
 }
 
+/* ============================================
+   Typography — Headings (Instrument Serif)
+   ============================================ */
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  color: var(--near-black);
+}
+
+/* display */
+.display {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--near-black);
+}
+
+/* h1 */
 h1 {
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--text);
-  letter-spacing: -0.5px;
-}
-
-h2 {
   font-size: 22px;
-  font-weight: 600;
-  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
 }
 
-h3 {
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--text);
+/* h2 */
+h2 {
+  font-size: 18px;
+  line-height: 1.24;
+  letter-spacing: 0;
 }
+
+/* h3 */
+h3 {
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* quote / italic */
+.quote {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--near-black);
+}
+
+/* milestone heading */
+.milestone {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 41px;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--white);
+}
+
+/* ============================================
+   Typography — Body & UI (Inter)
+   ============================================ */
 
 p {
+  font-family: var(--font-body);
+  font-weight: 400;
   font-size: 16px;
-  line-height: 1.5;
-  color: var(--text-secondary);
+  line-height: 1.65;
+  color: var(--dark-warm-grey);
 }
 
-/* Buttons */
+.body-large {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.body-small {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* label / eyebrow */
+.label, .eyebrow {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warm-grey);
+}
+
+/* caption */
+.caption {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--warm-grey);
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
 .btn {
   display: flex;
   align-items: center;
@@ -93,57 +225,68 @@ p {
   width: 100%;
   padding: 14px 24px;
   border-radius: var(--radius);
-  font-size: 16px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.0;
+  letter-spacing: 0;
   border: none;
   cursor: pointer;
-  transition: all 0.2s;
-  font-family: var(--font);
+  transition: all 0.2s ease;
+  gap: 8px;
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: white;
+  background: var(--near-black);
+  color: var(--white);
 }
 .btn-primary:hover {
-  background: var(--primary-hover);
+  background: var(--dark-warm-grey);
 }
 .btn-primary:disabled {
-  background: var(--border);
-  color: var(--text-muted);
+  background: var(--sand);
+  color: var(--warm-grey);
   cursor: not-allowed;
 }
 
 .btn-secondary {
-  background: var(--bg-secondary);
-  color: var(--text);
-  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--near-black);
+  border: 1px solid var(--sand);
 }
 .btn-secondary:hover {
-  background: var(--border);
+  background: var(--vellum);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--near-black);
+  border: 1px solid var(--sand);
+}
+.btn-ghost:hover {
+  background: var(--vellum);
 }
 
 .btn-social {
-  background: white;
-  color: var(--text);
-  border: 1px solid var(--border);
-  gap: 10px;
+  background: var(--white);
+  color: var(--near-black);
+  border: 1px solid var(--sand);
 }
 .btn-social:hover {
-  background: var(--bg-secondary);
+  background: var(--vellum);
 }
 
 .btn-destructive {
-  background: var(--danger);
-  color: white;
+  background: var(--error-primary);
+  color: var(--white);
 }
 .btn-destructive:hover {
-  background: #DC2626;
+  background: #9A2828;
 }
 
 .btn-large {
   padding: 16px 24px;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .btn-full {
@@ -153,32 +296,36 @@ p {
 .btn-link {
   background: none;
   border: none;
-  color: var(--primary);
+  color: var(--main-primary);
+  font-family: var(--font-body);
+  font-weight: 400;
   font-size: 15px;
   cursor: pointer;
-  font-family: var(--font);
   padding: 8px;
 }
 .btn-link:hover {
-  text-decoration: underline;
+  opacity: 0.7;
 }
 .btn-link.small {
   font-size: 14px;
-  color: var(--text-secondary);
+  color: var(--warm-grey);
 }
 
 .btn-inline-link {
   background: none;
   border: none;
-  color: var(--primary);
+  color: var(--main-primary);
+  font-family: var(--font-body);
   font-size: inherit;
   cursor: pointer;
   text-decoration: underline;
-  font-family: var(--font);
   padding: 0;
 }
 
-/* Input groups */
+/* ============================================
+   Inputs
+   ============================================ */
+
 .input-group {
   width: 100%;
   text-align: left;
@@ -186,55 +333,69 @@ p {
 }
 .input-group label {
   display: block;
-  font-size: 14px;
+  font-family: var(--font-body);
   font-weight: 500;
-  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warm-grey);
   margin-bottom: 6px;
 }
 .input-group input,
 .input-group textarea {
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--sand);
   border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 400;
   font-size: 16px;
-  font-family: var(--font);
-  color: var(--text);
-  background: white;
+  line-height: 1.5;
+  color: var(--near-black);
+  background: var(--white);
   transition: border-color 0.2s;
+}
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+  color: #B6ADA6;
 }
 .input-group input:focus,
 .input-group textarea:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-light);
+  border-color: var(--main-primary);
+  box-shadow: 0 0 0 3px rgba(120, 64, 200, 0.1);
 }
 .input-error {
   display: block;
+  font-family: var(--font-body);
   font-size: 13px;
-  color: var(--danger);
+  color: var(--error-primary);
   margin-top: 4px;
 }
 .input-hint {
   display: block;
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--warm-grey);
   margin-top: 4px;
 }
 
-/* Bottom sheet */
+/* ============================================
+   Bottom Sheet
+   ============================================ */
+
 .bottom-sheet-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(26, 26, 22, 0.4);
   display: flex;
   align-items: flex-end;
   justify-content: center;
   z-index: 100;
 }
 .bottom-sheet {
-  background: white;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--white);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   padding: 32px 24px;
   width: 100%;
   max-width: 480px;
@@ -251,73 +412,77 @@ p {
 }
 
 @keyframes slideUp {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }
 
-/* Level badges */
+/* ============================================
+   Level Badges
+   ============================================ */
+
 .level-badge {
   display: inline-block;
   padding: 4px 10px;
   border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 .level-badge.at-risk {
-  background: var(--danger-bg);
-  color: var(--at-risk);
+  background: var(--error-tint);
+  color: var(--error-primary);
 }
 .level-badge.moderate {
-  background: var(--warning-bg);
-  color: var(--moderate);
+  background: var(--warning-tint);
+  color: var(--warning-primary);
 }
 .level-badge.stable {
-  background: var(--success-bg);
-  color: var(--stable);
+  background: var(--success-tint);
+  color: var(--success-primary);
 }
 
-/* Success message */
+/* ============================================
+   Utility
+   ============================================ */
+
 .success-message {
-  color: var(--success) !important;
+  color: var(--success-primary) !important;
   font-size: 14px;
   margin-bottom: 8px;
 }
 
-/* Generic banner */
 .generic-banner {
-  background: var(--primary-light);
-  border: 1px solid var(--primary);
+  background: var(--main-tint);
+  border: 1px solid var(--main-light);
   border-radius: var(--radius-sm);
   padding: 12px 16px;
   font-size: 14px;
-  color: var(--primary);
+  color: var(--main-primary);
   cursor: pointer;
   margin-bottom: 16px;
   transition: background 0.2s;
 }
 .generic-banner:hover {
-  background: rgba(108, 58, 237, 0.15);
+  background: rgba(178, 144, 224, 0.2);
 }
 
-/* Spinner */
 .spinner {
-  width: 32px;
-  height: 32px;
-  border: 3px solid var(--border);
-  border-top-color: var(--primary);
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--sand);
+  border-top-color: var(--main-primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin: 0 auto 16px;
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

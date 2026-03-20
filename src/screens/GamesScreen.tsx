@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useApp } from '../contexts/AppContext';
+import { ABILITY_COLORS } from '../types';
 import '../styles/Games.css';
 
 interface ExerciseItem {
@@ -12,7 +13,7 @@ interface ExerciseItem {
 }
 
 const EXERCISES: Record<string, ExerciseItem[]> = {
-  'Writing & Spelling': [
+  'Writing & Expression': [
     {
       id: 1,
       type: 'spell',
@@ -49,30 +50,7 @@ const EXERCISES: Record<string, ExerciseItem[]> = {
       timeLimit: 45,
     },
   ],
-  'Decision-Making': [
-    {
-      id: 1,
-      type: 'identify',
-      prompt: 'You need to choose a restaurant for a team dinner. What\'s the most important first step?\n\nA) Ask AI for the best-rated restaurant nearby\nB) Consider dietary restrictions and preferences of team members\nC) Pick the closest one to save time',
-      correctAnswer: 'b',
-      timeLimit: 30,
-    },
-    {
-      id: 2,
-      type: 'identify',
-      prompt: 'A friend asks for advice on a career change. What approach exercises your decision-making most?\n\nA) Help them list pros and cons together\nB) Tell them to ask ChatGPT\nC) Share what you would do in their situation based on your experience',
-      correctAnswer: 'a',
-      timeLimit: 30,
-    },
-    {
-      id: 3,
-      type: 'scramble',
-      prompt: 'Put these decision-making steps in the right order:\n1. Evaluate outcomes\n2. Identify the problem\n3. Choose the best option\n4. Generate alternatives\n5. Gather information',
-      correctAnswer: '2,5,4,3,1',
-      timeLimit: 60,
-    },
-  ],
-  'Memory & Learning': [
+  'Memory & Recall': [
     {
       id: 1,
       type: 'spell',
@@ -95,23 +73,7 @@ const EXERCISES: Record<string, ExerciseItem[]> = {
       timeLimit: 15,
     },
   ],
-  'Critical Thinking': [
-    {
-      id: 1,
-      type: 'identify',
-      prompt: '"9 out of 10 dentists recommend this toothpaste." What\'s the main flaw in using this as evidence?\n\nA) The sample size is too small\nB) We don\'t know who funded the study\nC) It\'s an appeal to authority without context on methodology',
-      correctAnswer: 'c',
-      timeLimit: 45,
-    },
-    {
-      id: 2,
-      type: 'identify',
-      prompt: 'An article claims "Crime has increased by 50% this year." What question should you ask first?\n\nA) What is the baseline number?\nB) Which city?\nC) Who wrote the article?',
-      correctAnswer: 'a',
-      timeLimit: 30,
-    },
-  ],
-  'Problem Solving': [
+  'Math & Analytical Thinking': [
     {
       id: 1,
       type: 'scramble',
@@ -121,13 +83,59 @@ const EXERCISES: Record<string, ExerciseItem[]> = {
     },
     {
       id: 2,
+      type: 'spell',
+      prompt: 'What is 17 x 13? Calculate mentally.',
+      correctAnswer: '221',
+      timeLimit: 30,
+    },
+    {
+      id: 3,
       type: 'identify',
-      prompt: 'A farmer needs to cross a river with a fox, a chicken, and a sack of grain. The boat holds only the farmer and one item. What should they take first?\n\nA) The fox\nB) The chicken\nC) The grain',
+      prompt: 'If a shirt costs $25 after a 20% discount, what was the original price?\n\nA) $30.00\nB) $31.25\nC) $32.50',
       correctAnswer: 'b',
       timeLimit: 45,
     },
   ],
-  'Self-Expression & Communication': [
+  'Decision Making': [
+    {
+      id: 1,
+      type: 'identify',
+      prompt: "You need to choose a restaurant for a team dinner. What's the most important first step?\n\nA) Ask AI for the best-rated restaurant nearby\nB) Consider dietary restrictions and preferences of team members\nC) Pick the closest one to save time",
+      correctAnswer: 'b',
+      timeLimit: 30,
+    },
+    {
+      id: 2,
+      type: 'identify',
+      prompt: "A friend asks for advice on a career change. What approach exercises your decision-making most?\n\nA) Help them list pros and cons together\nB) Tell them to ask ChatGPT\nC) Share what you would do in their situation based on your experience",
+      correctAnswer: 'a',
+      timeLimit: 30,
+    },
+    {
+      id: 3,
+      type: 'scramble',
+      prompt: 'Put these decision-making steps in the right order:\n1. Evaluate outcomes\n2. Identify the problem\n3. Choose the best option\n4. Generate alternatives\n5. Gather information',
+      correctAnswer: '2,5,4,3,1',
+      timeLimit: 60,
+    },
+  ],
+  'Social Connection': [
+    {
+      id: 1,
+      type: 'identify',
+      prompt: 'A colleague seems upset after a meeting. What is the most socially intelligent response?\n\nA) Send them a ChatGPT-drafted supportive message\nB) Walk over and ask if they want to grab coffee\nC) Give them space and pretend you did not notice',
+      correctAnswer: 'b',
+      timeLimit: 30,
+    },
+    {
+      id: 2,
+      type: 'scramble',
+      prompt: 'In your own words, write a genuine apology to a friend for cancelling plans last minute. Be specific and honest.',
+      correctAnswer: '_open',
+      timeLimit: 90,
+    },
+  ],
+  'Self-Expression': [
     {
       id: 1,
       type: 'scramble',
@@ -154,7 +162,8 @@ export default function GamesScreen() {
 
   const abilityName =
     (location.state as { ability?: string })?.ability || getRecommendedAbility();
-  const exercises = EXERCISES[abilityName] || EXERCISES['Writing & Spelling'];
+  const exercises = EXERCISES[abilityName] || EXERCISES['Writing & Expression'];
+  const abilityColors = ABILITY_COLORS[abilityName] || { tint: '#F5F3EE', light: '#9A9590', primary: '#534D44' };
 
   const [phase, setPhase] = useState<Phase>('intro');
   const [currentExercise, setCurrentExercise] = useState(0);
@@ -251,15 +260,13 @@ export default function GamesScreen() {
             </span>
             <span className="session-level">Level 1</span>
           </div>
-          <h1>{abilityName}</h1>
+          <h1 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: '28px', fontWeight: 400 }}>{abilityName}</h1>
           <p className="intro-type">Cognitive Training</p>
           <p className="intro-instruction">
-            {abilityName === 'Writing & Spelling'
-              ? "Spell words from memory, unscramble sentences, and identify human writing. No autocorrect. No second guessing."
-              : `Train your ${abilityName.toLowerCase()} skills with targeted exercises. Think carefully before answering.`}
+            {getInstructionText(abilityName)}
           </p>
           <span className="intro-duration">~5 min</span>
-          <button className="btn btn-primary btn-large" onClick={() => setPhase('exercise')}>
+          <button className="btn btn-primary btn-large" onClick={() => setPhase('exercise')} style={{ background: abilityColors.primary }}>
             Begin
           </button>
           <button className="btn-link" onClick={() => navigate('/home')}>
@@ -291,7 +298,6 @@ export default function GamesScreen() {
           <div className="summary-section">
             <span className="summary-label">Streak</span>
             <span className="summary-value">
-              {user.streakCount >= 3 && '🔥 '}
               {user.streakCount} day streak
               {sessionResult.streakExtended && user.sessionsCompleted === 1
                 ? ' — Streak started. Come back tomorrow.'
@@ -378,7 +384,7 @@ export default function GamesScreen() {
         <div className="progress-bar">
           <div
             className="progress-fill"
-            style={{ width: `${((currentExercise + 1) / exercises.length) * 100}%` }}
+            style={{ width: `${((currentExercise + 1) / exercises.length) * 100}%`, background: abilityColors.primary }}
           />
         </div>
         <span className="progress-text">
@@ -426,4 +432,16 @@ export default function GamesScreen() {
       </div>
     </div>
   );
+}
+
+function getInstructionText(abilityName: string): string {
+  const instructions: Record<string, string> = {
+    'Writing & Expression': "Spell words from memory, unscramble sentences, and identify human writing. No autocorrect. No second guessing.",
+    'Memory & Recall': "Answer from memory. No searching, no AI, no second tabs. Just what you know.",
+    'Math & Analytical Thinking': "Solve problems mentally. Work through the logic yourself — no calculators, no shortcuts.",
+    'Decision Making': "Evaluate scenarios and make choices. Trust your judgment, not an algorithm.",
+    'Social Connection': "Respond to social situations with genuine human empathy. Write in your own voice.",
+    'Self-Expression': "Express yourself authentically. Say what you mean, in your own words.",
+  };
+  return instructions[abilityName] || "Train your cognitive skills with targeted exercises. Think carefully before answering.";
 }

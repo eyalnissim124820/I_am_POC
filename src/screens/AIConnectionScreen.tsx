@@ -9,12 +9,12 @@ const PROMPT_TEXT = `Please analyze my conversation history with you and provide
 1. **Tasks I most frequently ask you to perform** — List the top 5 task categories (e.g., writing emails, solving math problems, making decisions, creative writing, coding, research).
 
 2. **Cognitive abilities I appear to be outsourcing** — For each of the following 6 abilities, rate how much I rely on you (High / Medium / Low):
-   - Writing & Spelling
-   - Decision-Making
-   - Memory & Learning
-   - Critical Thinking
-   - Problem Solving
-   - Self-Expression & Communication
+   - Writing & Expression
+   - Memory & Recall
+   - Math & Analytical Thinking
+   - Decision Making
+   - Social Connection
+   - Self-Expression
 
 3. **Estimated frequency** — How often I seem to use you for each ability (daily, weekly, occasionally).
 
@@ -41,7 +41,6 @@ export default function AIConnectionScreen() {
     try {
       await navigator.clipboard.writeText(PROMPT_TEXT);
     } catch {
-      // Fallback
       const ta = document.createElement('textarea');
       ta.value = PROMPT_TEXT;
       document.body.appendChild(ta);
@@ -58,7 +57,6 @@ export default function AIConnectionScreen() {
     setIsAnalyzing(true);
     setError('');
 
-    // Simulate analysis with a delay
     await new Promise((r) => setTimeout(r, 2500));
 
     if (response.trim().length < 50) {
@@ -69,7 +67,6 @@ export default function AIConnectionScreen() {
       return;
     }
 
-    // Generate profile from the response (simulated)
     const profile: CognitiveAbility[] = generateProfile(response);
     saveCognitiveProfile(profile);
     navigate('/personal-analysis', { replace: true });
@@ -165,50 +162,48 @@ export default function AIConnectionScreen() {
 }
 
 function generateProfile(response: string): CognitiveAbility[] {
-  // Simulated profile generation based on response content
   const text = response.toLowerCase();
   const abilities: CognitiveAbility[] = [
     {
-      name: 'Writing & Spelling',
+      name: 'Writing & Expression',
       score: text.includes('writing') || text.includes('high') ? 25 : 55,
       level: 'At risk',
       insight: "You've been outsourcing most of your writing to AI.",
     },
     {
-      name: 'Decision-Making',
-      score: text.includes('decision') ? 30 : 60,
-      level: 'Moderate',
-      insight: 'A lot of your choices are being guided by AI lately.',
-    },
-    {
-      name: 'Memory & Learning',
+      name: 'Memory & Recall',
       score: text.includes('memory') ? 28 : 52,
       level: 'Moderate',
       insight: "You're using AI as your primary recall tool.",
     },
     {
-      name: 'Critical Thinking',
-      score: text.includes('critical') ? 35 : 65,
+      name: 'Math & Analytical Thinking',
+      score: text.includes('math') || text.includes('analysis') ? 30 : 60,
       level: 'Moderate',
-      insight: 'You tend to accept AI outputs without questioning them.',
+      insight: "You're letting AI handle most of your analytical work.",
     },
     {
-      name: 'Problem Solving',
-      score: text.includes('problem') || text.includes('solving') ? 20 : 58,
-      level: 'At risk',
-      insight: "You're letting AI do the heavy lifting on problem breakdown.",
+      name: 'Decision Making',
+      score: text.includes('decision') ? 30 : 60,
+      level: 'Moderate',
+      insight: 'A lot of your choices are being guided by AI lately.',
     },
     {
-      name: 'Self-Expression & Communication',
-      score: text.includes('communication') || text.includes('expression') ? 32 : 70,
+      name: 'Social Connection',
+      score: text.includes('social') || text.includes('communication') ? 35 : 65,
+      level: 'Moderate',
+      insight: 'AI is mediating more of your interpersonal communication.',
+    },
+    {
+      name: 'Self-Expression',
+      score: text.includes('expression') || text.includes('creative') ? 32 : 70,
       level: 'Stable',
       insight: 'Your personal voice is still present in your communication.',
     },
   ];
 
-  // Recalculate levels
   return abilities.map((a) => ({
     ...a,
-    level: a.score < 40 ? 'At risk' : a.score < 70 ? 'Moderate' : 'Stable',
+    level: (a.score < 40 ? 'At risk' : a.score < 70 ? 'Moderate' : 'Stable') as CognitiveAbility['level'],
   }));
 }
